@@ -14,6 +14,11 @@
 
 칸은 하는 일, 화살표는 주고받는 내용입니다. 노드·토픽 이름과 코드 위치는 그림 아래 표에 있습니다. 점선은 코드에 있지만 연결이 완성되지 않은 부분입니다.
 
+![전체 구성](images/chart_system_overview.png)
+
+<details>
+<summary>Mermaid 원본</summary>
+
 ```mermaid
 flowchart TB
     subgraph DETECT["감지 · 관제"]
@@ -32,6 +37,8 @@ flowchart TB
         DBU --> FL["점검 현황 웹"]
     end
 ```
+
+</details>
 
 | 칸 | 코드 | 주고받는 토픽 (전체 목록은 [토픽 계약](#토픽-계약)) |
 |---|---|---|
@@ -192,6 +199,11 @@ PC 배치 문서는 둘입니다.
 
 응급 한 건이 정상적으로 처리되는 경우만 그렸습니다. 안전모 미착용도 같은 경로로 처리되고, 웹 버튼 요청은 2번부터 같습니다.
 
+![응급 출동 순서](images/chart_dispatch_sequence.png)
+
+<details>
+<summary>Mermaid 원본</summary>
+
 ```mermaid
 sequenceDiagram
     autonumber
@@ -212,6 +224,8 @@ sequenceDiagram
     SAB->>FSM: 해제 요청
     FSM->>AMR: 해제 명령 → 출동 종료
 ```
+
+</details>
 
 </details>
 
