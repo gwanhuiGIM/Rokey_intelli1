@@ -12,7 +12,7 @@
 <details open>
 <summary>시스템 구성도</summary>
 
-칸은 하는 일, 화살표는 주고받는 내용입니다. 노드·토픽 이름과 코드 위치는 그림 아래 표에 있습니다. 점선은 코드에 있지만 연결이 완성되지 않은 부분입니다.
+칸은 하는 일, 화살표는 주고받는 내용입니다. 노드·토픽 이름과 코드 위치는 그림 아래 목록에 있습니다(토픽 전체는 [토픽 계약](#토픽-계약)). 점선은 코드에 있지만 연결이 완성되지 않은 부분입니다.
 
 ![전체 구성](images/chart_system_overview.png)
 
@@ -40,16 +40,14 @@ flowchart TB
 
 </details>
 
-| 칸 | 코드 | 주고받는 토픽 (전체 목록은 [토픽 계약](#토픽-계약)) |
-|---|---|---|
-| 사람 감지 · 판정 | [`12_dual_camera_entry_yolo_tracking_modular.py`](src/1_vision_pc3/12_dual_camera_entry_yolo_tracking_modular.py), 판정 [`safety_lib/`](src/1_vision_pc3/safety_lib) | 발행 `/safety/*` ([`safety_lib/ros_bridge.py`](src/1_vision_pc3/safety_lib/ros_bridge.py)) |
-| 출동 요청으로 변환 | [`safety_alert_bridge.py`](src/2_ros2_packages/fp_amr_fsm/fp_amr_fsm/safety_alert_bridge.py) | 구독 `/safety/{emergency,helmet}_{goal,state}` · 발행 `/alert/*` |
-| 관제 웹 버튼 | [`web/fleet_monitor.html`](src/2_ros2_packages/fp_amr_fsm/web/fleet_monitor.html) (rosbridge) | 발행 `/alert/*` |
-| 출동 로봇 선정 | [`fleet_fsm.py`](src/2_ros2_packages/fp_amr_fsm/fp_amr_fsm/fleet_fsm.py) | 구독 `/alert/*`, 로봇별 `battery_state` `dock_status` `amcl_pose` `amr_status` · 발행 `/robotN/{emergency_goal,helmet_goal,patrol_cmd,*_clear}` `/fleet/status` |
-| 주행 실행 | [`amr_patrol_emer_helmet.py`](src/2_ros2_packages/fp_amr_fsm/fp_amr_fsm/amr_patrol_emer_helmet.py) | 구독 `/robotN/*` 명령 `/robotN/aruco_check_done` · 발행 `/robotN/amr_status` · Nav2(`TurtleBot4Navigator`) |
-| 소화기 마커 인식 | [`aruco_detect.py`](src/2_ros2_packages/amr_aruco/amr_aruco/aruco_detect.py) | 구독 `aruco_scan_enable` · 발행 `aruco/detection/ids` |
-| 점검 결과 기록 | [`db_update.py`](src/2_ros2_packages/sqlite3db/sqlite3db/db_update.py) | 구독 `/robotN/aruco/detection/ids` · 발행 `/robotN/aruco_check_done` |
-| 점검 현황 웹 | [`app.py`](src/2_ros2_packages/sqlite3db/sqlite3db/app.py) | Flask `127.0.0.1:5000` |
+- **사람 감지 · 판정** — [`12_dual_camera_entry_yolo_tracking_modular.py`](src/1_vision_pc3/12_dual_camera_entry_yolo_tracking_modular.py), 판정 [`safety_lib/`](src/1_vision_pc3/safety_lib)<br>발행 `/safety/*` ([`safety_lib/ros_bridge.py`](src/1_vision_pc3/safety_lib/ros_bridge.py))
+- **출동 요청으로 변환** — [`safety_alert_bridge.py`](src/2_ros2_packages/fp_amr_fsm/fp_amr_fsm/safety_alert_bridge.py)<br>구독 `/safety/{emergency,helmet}_{goal,state}` · 발행 `/alert/*`
+- **관제 웹 버튼** — [`web/fleet_monitor.html`](src/2_ros2_packages/fp_amr_fsm/web/fleet_monitor.html) (rosbridge)<br>발행 `/alert/*`
+- **출동 로봇 선정** — [`fleet_fsm.py`](src/2_ros2_packages/fp_amr_fsm/fp_amr_fsm/fleet_fsm.py)<br>구독 `/alert/*`, 로봇별 `battery_state` `dock_status` `amcl_pose` `amr_status` · 발행 `/robotN/{emergency_goal,helmet_goal,patrol_cmd,*_clear}` `/fleet/status`
+- **주행 실행** — [`amr_patrol_emer_helmet.py`](src/2_ros2_packages/fp_amr_fsm/fp_amr_fsm/amr_patrol_emer_helmet.py)<br>구독 `/robotN/*` 명령 `/robotN/aruco_check_done` · 발행 `/robotN/amr_status` · Nav2(`TurtleBot4Navigator`)
+- **소화기 마커 인식** — [`aruco_detect.py`](src/2_ros2_packages/amr_aruco/amr_aruco/aruco_detect.py)<br>구독 `aruco_scan_enable` · 발행 `aruco/detection/ids`
+- **점검 결과 기록** — [`db_update.py`](src/2_ros2_packages/sqlite3db/sqlite3db/db_update.py)<br>구독 `/robotN/aruco/detection/ids` · 발행 `/robotN/aruco_check_done`
+- **점검 현황 웹** — [`app.py`](src/2_ros2_packages/sqlite3db/sqlite3db/app.py)<br>Flask `127.0.0.1:5000`
 
 </details>
 
